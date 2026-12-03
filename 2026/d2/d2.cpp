@@ -18,18 +18,34 @@ int main()
 	};
 	std::unordered_map<char, int> freqMap;
 
-	int total = 0;
-	int position = 0;
+	int aTotal = 0;
+	int aPosition = 0;
 
 	while (getline(readFile, text)) {
 		if (text.empty()) continue;
 		for (auto instruction: text) {
 			freqMap[instruction]++;
 			int newPos = map[instruction];
-			moveRobot(position, newPos, total);
+			moveRobot(aPosition, newPos, aTotal);
 		}
 	}
-	std::cout << "Part A: " << total << std::endl;
+	int bTotal = 0;
+	int bPosition = 0;
+	for (auto c: "rvbgyo") {
+		std::cout << bTotal << " " << bPosition << std::endl;
+		auto find = freqMap.find(c);
+		if (find == freqMap.end()) {
+			continue;
+		}
+		if (bPosition == map[c]) {
+			bTotal += (6 * freqMap[c]);
+			continue;
+		}
+		moveRobot(bPosition, map[c], bTotal);
+		bTotal += (6 * (freqMap[c] - 1));
+	}
+	std::cout << "Part A: " << aTotal << std::endl;
+	std::cout << "Part B: " << bTotal << std::endl;
 }
 
 void moveRobot(int& position, int newPos, int& total) {
