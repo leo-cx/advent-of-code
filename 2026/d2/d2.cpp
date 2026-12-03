@@ -29,6 +29,8 @@ int main()
 			moveRobot(aPosition, newPos, aTotal);
 		}
 	}
+	readFile.close();
+
 	int bTotal = 0;
 	int bPosition = 0;
 	for (auto c: "rvbgyo") {

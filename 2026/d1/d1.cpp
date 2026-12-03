@@ -11,6 +11,7 @@ int main()
 		if (text.empty()) continue;
 		freqMap[text]++;
 	}
+	readFile.close();
 
 	std::vector<std::pair<int, int>> keyValues;
 	for (auto [id, freq]: freqMap) {
