@@ -3,8 +3,8 @@
 using square = std::vector<std::string>;
 using coords = std::pair<int, int>;
 
-void checkGrid(square& grid, coords hit, int row, int col, int& squareTally);
-void checkRotated(square& grid, coords hit, int row, int col, int& squareTally);
+void checkGrid(const square& grid, coords hit, int row, int col, int& squareTally);
+void checkRotated(const square& grid, coords hit, int row, int col, int& squareTally);
 
 int main()
 {
