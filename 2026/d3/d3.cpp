@@ -38,7 +38,7 @@ int main()
 	std::cout << "Part B: " << squareTally + rotTally << std::endl;
 }
 
-void checkGrid(square& grid, coords hit, int row, int col, int& squareTally)
+void checkGrid(const square& grid, coords hit, int row, int col, int& squareTally)
 {
 		// Skip same column
 		if (hit.second == col) {
@@ -63,7 +63,7 @@ void checkGrid(square& grid, coords hit, int row, int col, int& squareTally)
 		squareTally++;
 }
 
-void checkRotated(square& grid, coords hit, int row, int col, int& squareTally)
+void checkRotated(const square& grid, coords hit, int row, int col, int& squareTally)
 {
 	// Prevent double counting
 	if (hit.first == row) {
