@@ -3,6 +3,11 @@
 void press(const std::string &button, std::string &state);
 void bfs(int maxPresses, const std::vector<std::string> &buttons, std::string &state, std::set<int> &distinctResults);
 
+struct Node {
+	std::vector<int> seq;
+	std::string state;
+};
+
 int main()
 {
 	std::string filename = "input";
@@ -22,38 +27,51 @@ int main()
 		buttons.push_back(text);
 	}
 	readFile.close();
-	std::set<int> distinctResults;
-	bfs(3, buttons, state, distinctResults);
-	int sum = 0;
-	for (int result: distinctResults) {
-		sum += result;
+	std::set<int> aStates;
+	std::set<int> bStates;
+	bfs(3, buttons, state, aStates);
+	bfs(999, buttons, state, bStates);
+	int aSum = 0;
+	int bSum = 0;
+	for (int result: aStates) {
+		aSum += result;
 	}
-	std::cout << "Part A: " << sum << " " << std::endl;
+	for (int result : bStates) {
+		bSum += result;
+	}
+	std::cout << "Part A: " << aSum << " " << std::endl;
+	std::cout << "Part B: " << bSum << " " << std::endl;
 }
 
 void bfs(int maxPresses, const std::vector<std::string> &buttons, std::string &state, std::set<int> &distinctResults)
 {
+	std::unordered_set<int> seen;
+	const int LIMIT = 9999;
 	int numButtons = buttons.size();
-	std::queue<std::vector<int>> q;
-	q.push({});
+	std::queue<Node> q;
+	q.push({{}, "0"});
 
 	while (!q.empty()) {
-		auto seq = std::move(q.front());
+		std::cout << q.size() << std::endl;
+		auto curr = std::move(q.front());
 		q.pop();
 
-		if (seq.size() == maxPresses) {
-			// All 0-, 1-, 2-presses are encompassed in 3-press
-			state = "0";
-			for (auto item: seq) {
-				press(buttons[item], state);
-				distinctResults.insert(std::stoi(state));
-			}
+		if (curr.seq.size() == maxPresses) {
 			continue;
 		}
 
 		for (int b = 0; b < numButtons; b++) {
-			auto next = seq;
-			next.push_back(b);
+			auto next = curr;
+			press(buttons[b], next.state);
+			int intState = std::stoi(next.state);
+			if (intState > LIMIT) {
+				continue;
+			}
+			if (!seen.insert(intState).second) {
+				continue;
+			}
+			distinctResults.insert(intState);
+			next.seq.push_back(b);
 			q.push(std::move(next));
 		}
 	}
