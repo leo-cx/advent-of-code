@@ -34,7 +34,6 @@ int main()
 void bfs(int maxPresses, const std::vector<std::string> &buttons, std::string &state, std::set<int> &distinctResults)
 {
 	int numButtons = buttons.size();
-	// std::vector<std::vector<int>> result;
 	std::queue<std::vector<int>> q;
 	q.push({});
 
@@ -68,20 +67,20 @@ void press(const std::string &button, std::string &state)
 
 	switch(button[0]) {
 		case '*': {
-			int num = std::stoll(state);
-			int multiplier = std::stoll(button.substr(1));
+			int num = std::stoi(state);
+			int multiplier = std::stoi(button.substr(1));
 			state = std::to_string(num * multiplier);
 			return;
 		}
 		case '/': {
-			int num = std::stoll(state);
-			int divisor = std::stoll(button.substr(1));
+			int num = std::stoi(state);
+			int divisor = std::stoi(button.substr(1));
 			state = std::to_string(num / divisor);
 			return;
 		}
 		case 'o': {
 			std::stringstream ss;
-			int num = std::stoll(state);
+			int num = std::stoi(state);
 			ss << std::oct << num;
 			state = ss.str();
 			return;
