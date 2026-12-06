@@ -1,7 +1,9 @@
 #include "../../aoc.hpp"
+#include <numeric>
 
 void press(const std::string &button, std::string &state);
 void bfs(int maxPresses, const std::vector<std::string> &buttons, std::string &state, std::set<int> &distinctResults);
+int sumStates(std::set<int> states);
 
 struct Node {
 	std::vector<int> seq;
@@ -27,18 +29,14 @@ int main()
 		buttons.push_back(text);
 	}
 	readFile.close();
+
 	std::set<int> aStates;
 	std::set<int> bStates;
 	bfs(3, buttons, state, aStates);
-	bfs(999, buttons, state, bStates);
-	int aSum = 0;
-	int bSum = 0;
-	for (int result: aStates) {
-		aSum += result;
-	}
-	for (int result : bStates) {
-		bSum += result;
-	}
+	bfs(9999, buttons, state, bStates);
+
+	int aSum = sumStates(aStates);
+	int bSum = sumStates(bStates);
 	std::cout << "Part A: " << aSum << " " << std::endl;
 	std::cout << "Part B: " << bSum << " " << std::endl;
 }
@@ -52,7 +50,6 @@ void bfs(int maxPresses, const std::vector<std::string> &buttons, std::string &s
 	q.push({{}, "0"});
 
 	while (!q.empty()) {
-		std::cout << q.size() << std::endl;
 		auto curr = std::move(q.front());
 		q.pop();
 
@@ -132,4 +129,9 @@ void press(const std::string &button, std::string &state)
 		return;
 	}
 	state += left;
+}
+
+int sumStates(std::set<int> states)
+{
+	return std::accumulate(states.begin(), states.end(), 0);
 }
