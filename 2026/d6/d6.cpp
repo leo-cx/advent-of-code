@@ -1,8 +1,11 @@
 #include "../../aoc.hpp"
+#include <unordered_map>
+#include <unordered_set>
 
 using namespace std;
 
 int search(unordered_map<int, unordered_set<int>> &grid);
+void buildMat(const unordered_map<int, unordered_set<int>> &grid, vector<vector<int>> &mat);
 
 int main()
 {
@@ -11,6 +14,7 @@ int main()
 	std::ifstream readFile(filename);
 
 	unordered_map<int, unordered_set<int>> grid;
+	vector<vector<int>> mat;
 
 	while (getline(readFile, line)) {
 		if (line.empty()) continue;
@@ -84,3 +88,61 @@ int search(unordered_map<int, unordered_set<int>> &grid)
 	}
 	return currInd;
 }
+
+void buildMat(const unordered_map<int, unordered_set<int>> &grid, vector<vector<int>> &mat)
+{
+	int currInd;
+	vector<vector<int>> vec(sqrt(grid.size()));
+	unordered_set<int> seen;
+	for (const auto &[id, set]: grid) {
+		if (set.size() != 2) {
+			continue;
+		}
+		currInd = id;
+	}
+	int moveRight = 1;
+	int row = 0;
+	for (int i = 0; i < grid.size(); i++) {
+		if (moveRight) {
+			vec[row].push_back(currInd);
+		} else {
+			vec[row].insert(vec[row].begin(), currInd);
+		}
+		
+		if (vec[row].size() == sqrt(grid.size())) {
+			row++;
+		}
+		seen.insert(currInd);
+		vector<int> unseenLinks;
+		for (const auto &link: grid.at(currInd)) {
+			if (seen.find(link) != seen.end()) {
+				continue;
+			}
+			unseenLinks.push_back(currInd);
+		}
+		// End of a row or start if inserting from left
+		if (unseenLinks.size() == 1) {
+			currInd = unseenLinks[0];
+			continue;
+		}
+		for (const auto &link: unseenLinks) {
+			// First row connected to edge/corner lights, edge has 3 connections, corner has 2
+			if (row == 0) {
+				if (grid.at(link).size() <= 3) {
+					currInd = link;
+					break;
+				}
+			}
+			int connectedLinks = 0;
+			for (const auto &linkedLight: grid.at(link)) {
+				if (seen.find(linkedLight) != seen.end()) {
+					connectedLinks++;
+				}
+			}
+			if (connectedLinks == 2) {
+				currInd = link;
+			}
+		}
+	}
+}
+
